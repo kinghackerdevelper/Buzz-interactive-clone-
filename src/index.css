@@ -1,0 +1,543 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Aeonik", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-machina: "PPNeueMachina", "Aeonik", sans-serif;
+}
+
+
+@font-face {
+  font-family: "Aeonik";
+  src: url("/official/fonts/Aeonik-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aeonik";
+  src: url("/official/fonts/Aeonik-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aeonik";
+  src: url("/official/fonts/Aeonik-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aeonik";
+  src: url("/official/fonts/Aeonik-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PPNeueMachina";
+  src: url("/official/fonts/PPNeueMachina-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PPNeueMachina";
+  src: url("/official/fonts/PPNeueMachina-Ultrabold.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --buzz-orange: #ff5c00;
+  --buzz-black: #000000;
+  --buzz-surface: #f7f7f7;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 18px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  html {
+    font-size: 22px;
+  }
+}
+
+body {
+  font-family: "Aeonik", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  overflow-x: clip;
+}
+
+::selection {
+  color: #ffffff;
+  background: #ff5c00;
+}
+
+.font-machina {
+  font-family: "PPNeueMachina", "Aeonik", sans-serif;
+}
+
+@keyframes buzz-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-buzz-marquee {
+  display: flex;
+  width: max-content;
+  animation: buzz-marquee 32s linear infinite;
+}
+
+.animate-buzz-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Interactive form pill fill hover + checked state */
+.buzz-pill-option {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 250ms ease, transform 250ms ease, background-color 250ms ease, border-color 250ms ease;
+}
+
+.buzz-pill-option::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: #ff5c00;
+  z-index: -1;
+  transition: height 250ms ease;
+  border-radius: 9999px;
+}
+
+.buzz-pill-option:hover::before {
+  height: 100%;
+}
+
+.buzz-pill-option[data-checked="true"] {
+  background-color: #ff5c00;
+  border-color: #ff5c00;
+  color: #ffffff;
+  transform: scale(0.95);
+}
+
+.buzz-pill-option[data-checked="true"]::before {
+  height: 100%;
+}
+
+/* Contact page black pill fill hover + scale(0.9) checked state */
+.buzz-cf-pill {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 250ms ease, transform 250ms ease, background-color 250ms ease, border-color 250ms ease;
+}
+
+.buzz-cf-pill::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: #000000;
+  z-index: -1;
+  transition: height 250ms ease, opacity 250ms ease;
+  border-radius: 62px;
+}
+
+@media (min-width: 992px) {
+  .buzz-cf-pill:hover {
+    color: #ffffff;
+  }
+  .buzz-cf-pill:hover::before {
+    height: 100%;
+  }
+}
+
+.buzz-cf-pill[data-checked="true"] {
+  background-color: #000000;
+  border-color: #000000;
+  color: #ffffff;
+  transform: scale(0.9);
+}
+
+.buzz-cf-pill[data-checked="true"]::before {
+  opacity: 0;
+}
+
+/* Blog category filter tab hover sweep + active state */
+.buzz-blog-tab {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 250ms cubic-bezier(0.16, 1, 0.3, 1), background-color 250ms ease, transform 180ms ease;
+}
+
+.buzz-blog-tab::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: #000000;
+  z-index: -1;
+  transition: height 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 9999px;
+}
+
+@media (hover: hover) {
+  .buzz-blog-tab:hover {
+    color: #ffffff;
+  }
+  .buzz-blog-tab:hover::before {
+    height: 100%;
+  }
+}
+
+.buzz-blog-tab[aria-selected="true"] {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.buzz-blog-tab[aria-selected="true"]::before {
+  height: 100%;
+}
+
+/* Blog thumbnail image zoom matching live IX2 a-77 (1.25x outExpo 1000ms) & a-78 (1x ease 500ms) */
+.buzz-blog-thumb {
+  transform: scale(1);
+  transition: transform 500ms ease;
+}
+
+.group:hover .buzz-blog-thumb,
+.group:focus-visible .buzz-blog-thumb {
+  transform: scale(1.25);
+  transition: transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dropdown rolling text animation */
+.buzz-dropdown-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.buzz-dropdown-link .text-track {
+  position: relative;
+  overflow: hidden;
+  height: 1.4em;
+  line-height: 1.4em;
+}
+
+.buzz-dropdown-link .text-original,
+.buzz-dropdown-link .text-clone {
+  display: block;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.buzz-dropdown-link .text-clone {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: #ff5c00;
+}
+
+.buzz-dropdown-link:hover .text-original,
+.buzz-dropdown-link:hover .text-clone {
+  transform: translateY(-100%);
+}
+
+/* Sound bars for hero audio toggle */
+@keyframes sound-bar-bounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.sound-bar {
+  transform-origin: bottom;
+  animation: sound-bar-bounce 0.9s ease-in-out infinite;
+}
+
+.sound-bar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.sound-bar:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Submit button flanking playground letters down-to-up stream */
+@keyframes buzz-side-up {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.buzz-submit-side-stream {
+  animation: buzz-side-up 1.2s linear infinite;
+  animation-play-state: paused;
+}
+
+.group:hover .buzz-submit-side-stream,
+.group:focus-visible .buzz-submit-side-stream {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-buzz-marquee {
+    animation: none;
+  }
+  .sound-bar {
+    animation: none;
+  }
+  .buzz-submit-side-stream {
+    animation: none;
+    transform: translate3d(0, 0, 0);
+  }
+  .buzz-blog-thumb,
+  .group:hover .buzz-blog-thumb,
+  .group:focus-visible .buzz-blog-thumb {
+    transform: none;
+    transition: none;
+  }
+  .buzz-blog-tab,
+  .buzz-blog-tab::before,
+  .buzz-cf-pill,
+  .buzz-cf-pill::before {
+    transition: none;
+  }
+}
+
+/* Custom orange dot cursor on desktop fine-pointer devices */
+@media (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active body,
+  html.custom-cursor-active a,
+  html.custom-cursor-active button,
+  html.custom-cursor-active [role="button"],
+  html.custom-cursor-active label,
+  html.custom-cursor-active select,
+  html.custom-cursor-active input,
+  html.custom-cursor-active textarea {
+    cursor: none !important;
+  }
+}
+
+/* Official circular clip-path reveal used on Selected Work posters */
+.work-poster-clip {
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 750ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-poster-clip[data-revealed="true"] {
+  clip-path: circle(0% at 50% 50%);
+}
+
+/* Scroll-triggered inset curtain reveal on Selected Work project cards */
+.work-card-reveal {
+  opacity: 0;
+  transform: translate3d(0, 44px, 0) scale(0.965);
+  clip-path: inset(12% 0% 0% 0% round 48px);
+  transition:
+    opacity 820ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 920ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 920ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-card-reveal[data-card-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0% 0% 0% 0% round 48px);
+}
+
+@media (max-width: 767px) {
+  .work-card-reveal {
+    clip-path: inset(10% 0% 0% 0% round 32px);
+  }
+  .work-card-reveal[data-card-revealed="true"] {
+    clip-path: inset(0% 0% 0% 0% round 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card-reveal {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+  .buzz-line-mask {
+    width: 0% !important;
+  }
+  .buzz-cta-stripes {
+    animation: none;
+  }
+}
+
+/* Buzz Interactive [data-split-word] .line-mask word-by-word scrub reveal */
+.buzz-split-word {
+  position: relative;
+  display: inline-block;
+}
+
+.buzz-line-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  background-color: #ffffff;
+  opacity: 0.8;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Single Service Page vertical architectural wave backdrop for Hire CTA Banner */
+@keyframes buzz-stripe-drift {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 0%;
+  }
+}
+
+.buzz-cta-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.032) 0px,
+    rgba(255, 255, 255, 0) 48px,
+    rgba(255, 255, 255, 0) 92px,
+    rgba(0, 0, 0, 0.028) 140px
+  );
+  background-size: 200% 100%;
+  animation: buzz-stripe-drift 18s ease-in-out infinite;
+}
+
+/* White elevated Industry card + top-right orange dot-to-arrow animation */
+.buzz-industry-card {
+  background-color: #ffffff;
+  box-shadow: 0 39px 37px -7px rgba(0, 0, 0, 0.085), 0 4px 16px rgba(0, 0, 0, 0.03);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.buzz-industry-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 44px 44px -8px rgba(0, 0, 0, 0.12), 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+.buzz-industry-dot {
+  transform: scale(0.5);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.buzz-industry-card:hover .buzz-industry-dot,
+.buzz-industry-card:focus-visible .buzz-industry-dot {
+  transform: scale(1);
+}
+
+.buzz-industry-arrow {
+  width: 0%;
+  height: 0%;
+  opacity: 0;
+  transition:
+    width 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 260ms ease;
+}
+
+.buzz-industry-card:hover .buzz-industry-arrow,
+.buzz-industry-card:focus-visible .buzz-industry-arrow {
+  width: 56%;
+  height: 56%;
+  opacity: 1;
+}
+
+/* Branded Custom Scrollbar (Buzz Interactive Black & #ff5c00 Orange) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #1a1a1a #f4f4f4;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f4f4;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #1a1a1a;
+  border-radius: 9999px;
+  border: 2px solid #f4f4f4;
+  transition: background-color 180ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #ff5c00;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: #e04f00;
+}
+
+/* Subtle thin scroller inside chat popup and modal panels */
+.buzz-thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #ca8a04 #f4f5f7;
+}
+
+.buzz-thin-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.buzz-thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.buzz-thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(17, 17, 17, 0.22);
+  border-radius: 9999px;
+  border: 1px solid transparent;
+}
+
+.buzz-thin-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #ca8a04;
+}
+
+
+
